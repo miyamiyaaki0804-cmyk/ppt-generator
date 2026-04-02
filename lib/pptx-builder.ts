@@ -21,10 +21,10 @@ const FONT_JA = "Yu Gothic";
 // ── Slide Dimensions (LAYOUT_WIDE 13.33" × 7.5") ──────────────────
 const W = 13.33;
 const H = 7.5;
+const HEADER_Y = 0;
 const HEADER_H = 1.05;
 const FOOTER_H = 0.35;
 const BODY_Y = HEADER_Y + HEADER_H;
-const HEADER_Y = 0;
 const BODY_H = H - HEADER_H - FOOTER_H;
 const MARGIN = 0.4;
 
@@ -334,7 +334,7 @@ function buildRefsSlide(
 export async function buildPptx(
   data: GeminiSlideResponse,
   files: ExtractedFile[]
-): Promise<Buffer> {
+): Promise<ArrayBuffer> {
   const pptx = new PptxGenJS();
   pptx.layout = "LAYOUT_WIDE";
   pptx.author = "PPT Generator";
@@ -371,6 +371,6 @@ export async function buildPptx(
     }
   });
 
-  const buf = await pptx.write({ outputType: "nodebuffer" });
-  return buf as Buffer;
+  const buf = await pptx.write({ outputType: "arraybuffer" });
+  return buf as ArrayBuffer;
 }

@@ -93,7 +93,7 @@ export async function POST(request: NextRequest): Promise<Response> {
         "Content-Type":
           "application/vnd.openxmlformats-officedocument.presentationml.presentation",
         "Content-Disposition": `attachment; filename="${filename}"`,
-        "Content-Length": String(pptxBuffer.length),
+        "Content-Length": String(pptxBuffer.byteLength),
       },
     });
   } catch (err: unknown) {
